@@ -51,7 +51,7 @@ jobs:
           path: dist
           if-no-files-found: ignore
 
-  protobuf-zstandard:
+  3_11_up:
     name: ${{ matrix.package }}-py${{ matrix.python}}-${{ matrix.build_on }}
     runs-on: ubuntu-latest
     strategy:
@@ -558,7 +558,7 @@ jobs:
       # - nuitka
       - numpy
       - pillow
-      - protobuf-zstandard
+      - 3_11_up
       - standard
       - wxpython
     if: always() && github.event_name != 'pull_request'
