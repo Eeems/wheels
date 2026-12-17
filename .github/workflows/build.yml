@@ -17,7 +17,6 @@ jobs:
       matrix:
         package:
           - crcmod
-          - zstandard
           - pynacl
         python: &python_3_10_up
           - "3.14"
@@ -52,7 +51,7 @@ jobs:
           path: dist
           if-no-files-found: ignore
 
-  protobuf:
+  python_3_11_up:
     name: ${{ matrix.package }}-py${{ matrix.python}}-${{ matrix.build_on }}
     runs-on: ubuntu-latest
     strategy:
@@ -60,6 +59,7 @@ jobs:
       matrix:
         package:
           - protobuf
+          - zstandard
         python: &python_3_11_up
           - "3.14"
           - "3.13"
@@ -558,7 +558,7 @@ jobs:
       # - nuitka
       - numpy
       - pillow
-      - protobuf
+      - python_3_11_up
       - standard
       - wxpython
     if: always() && github.event_name != 'pull_request'
